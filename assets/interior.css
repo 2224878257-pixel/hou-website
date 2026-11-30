@@ -1,9 +1,10 @@
+:root { --studio-sans: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
 /* Shared interior layouts: listings, reading pages and project archives. */
 .interior, .studio-static, body.marc-inner {
   --interior-ink:#102434;
   --interior-accent:#087f79;
   --interior-line:#dce6ea;
-  font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-family:var(--studio-sans);
 }
 .interior .section-intro,.studio-static .section-intro {
   background:#edf7f6; border:1px solid #d4e7e5; border-left:4px solid #12a092;
@@ -62,3 +63,7 @@ body.marc-inner #content .pagehead {background:#edf7f6;border-radius:18px;paddin
 .studio-static.editorial .opening {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:#fff;border:1px solid #dce6ea;border-radius:20px;padding:clamp(20px,4vw,48px)}
 .studio-static.editorial :is(.index,.selected-work,.personal) {background:#fff;border:1px solid #dce6ea;border-radius:18px;padding:clamp(20px,3vw,36px);margin-block:24px}
 @media(max-width:700px){.studio-static.editorial .opening{grid-template-columns:1fr}}
+
+/* Keep interface controls on the same local type stack as their labels. */
+body :is(button,input,select,textarea) { font-family:var(--studio-sans); }
+body kbd { font-family:var(--studio-sans); }

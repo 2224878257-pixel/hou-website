@@ -22,7 +22,7 @@ body.marc-inner main>header,body.marc-static header.nav,body.marc-static header.
   border:1px solid var(--line-f);border-radius:28px;padding:10px 22px;box-sizing:border-box;box-shadow:0 4px 16px #26332b09
 }
 body.marc-inner .pagehead,body.marc-static main.page-layout>h1,.filters{margin-bottom:28px}
-body.marc-inner .pagehead h1,body.marc-static .page-layout h1,body:not([class]) main>h1{font:500 clamp(32px,4vw,52px)/1.18 "Songti SC",SimSun,serif;letter-spacing:-.045em}
+body.marc-inner .pagehead h1,body.marc-static .page-layout h1,body:not([class]) main>h1{font:500 clamp(32px,4vw,52px)/1.18 var(--studio-sans);letter-spacing:-.045em}
 body.marc-inner .article,body.marc-static .case-paper{max-width:740px;margin-inline:auto;padding:clamp(20px,4vw,44px);background:white;border:1px solid var(--line-f);border-radius:20px;line-height:1.85;box-sizing:border-box}
 body.marc-inner .article blockquote,body.marc-static blockquote{border-left:3px solid var(--sage);margin-inline:0;padding-left:18px;color:#476253}
 body.marc-inner .card,body.marc-inner .list,body.marc-static .index-row,.grid>article{border-color:var(--line-f);background:#fff;border-radius:16px}
@@ -53,7 +53,7 @@ body.marc-inner .inner-nav,body.marc-static header nav{flex-wrap:wrap}
     body.marc-home,body.marc-inner,body.marc-static,body:has(.hero),body:has(.filters),body:has(main>.grid) {
       background-color: var(--bg-void);
       color: var(--text-main);
-      font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      font-family:var(--studio-sans);
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       text-rendering: optimizeLegibility;
       font-size: 16px;
@@ -74,18 +74,18 @@ body.marc-inner .inner-nav,body.marc-static header nav{flex-wrap:wrap}
     }
 
     .font-mono-tech {
-      font-family: 'Pixelify Sans', 'DotGothic16', 'JetBrains Mono', monospace;
+      font-family: var(--studio-sans);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
     }
 
     .font-pixel {
-      font-family: 'Pixelify Sans', 'DotGothic16', 'JetBrains Mono', monospace;
+      font-family: var(--studio-sans);
       letter-spacing: 0.03em;
     }
 
     .font-hand {
-      font-family: 'Caveat', 'Long Cang', cursive;
+      font-family: var(--studio-sans);
       letter-spacing: 0.02em;
     }
 

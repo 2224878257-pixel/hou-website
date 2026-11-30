@@ -28,7 +28,7 @@
     body {
       background-color: var(--bg-void);
       color: var(--text-main);
-      font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      font-family:var(--studio-sans);
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       text-rendering: optimizeLegibility;
       font-size: 16px;
@@ -49,18 +49,18 @@
     }
 
     .font-mono-tech {
-      font-family: 'Pixelify Sans', 'DotGothic16', 'JetBrains Mono', monospace;
+      font-family: var(--studio-sans);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
     }
 
     .font-pixel {
-      font-family: 'Pixelify Sans', 'DotGothic16', 'JetBrains Mono', monospace;
+      font-family: var(--studio-sans);
       letter-spacing: 0.03em;
     }
 
     .font-hand {
-      font-family: 'Caveat', 'Long Cang', cursive;
+      font-family: var(--studio-sans);
       letter-spacing: 0.02em;
     }
 
@@ -232,8 +232,7 @@
     :focus-visible {outline:3px solid #0284c7!important;outline-offset:3px}
     [hidden]{display:none!important} button,[role="link"] {cursor:pointer}
     :where(button) { appearance:none; background:transparent; border:0; color:inherit; font-family:inherit }
-    body, .studio-title, .font-hand {font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
-    .font-mono-tech,.font-pixel {font-family:Consolas,"Microsoft YaHei",monospace}
+    body, .studio-title {font-family:var(--studio-sans)}
     .studio-title {margin-block:.3em;font-weight:750;letter-spacing:-.045em}
     .floating-nav button,.studio-hero button {border-style:solid;border-width:0}
     .floating-nav .nav-pill-item {padding:7px 15px}
