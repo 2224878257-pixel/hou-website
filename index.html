@@ -231,6 +231,37 @@
     [data-lucide="menu"]::after { content:"☰" } [data-lucide="play"]::after { content:"▶" }
     :focus-visible {outline:3px solid #0284c7!important;outline-offset:3px}
     [hidden]{display:none!important} button,[role="link"] {cursor:pointer}
+    :where(button) { appearance:none; background:transparent; border:0; color:inherit; font-family:inherit }
+    body, .studio-title, .font-hand {font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+    .font-mono-tech,.font-pixel {font-family:Consolas,"Microsoft YaHei",monospace}
+    .studio-title {margin-block:.3em;font-weight:750;letter-spacing:-.045em}
+    .floating-nav button,.studio-hero button {border-style:solid;border-width:0}
+    .floating-nav .nav-pill-item {padding:7px 15px}
+    .studio-hero .btn-ai-ghost {border-width:1px}
+    .studio-hero .font-hand {font-size:15px;font-weight:500}
+    .studio-hero {padding-bottom:1.25rem}
+    #hero-ai-form {background:#fff}
+    #hero-ai-input {min-width:0;border:0;font-family:inherit;line-height:1.6}
+    #hero-ai-form:focus-within {outline:2px solid #0284c7;outline-offset:2px}
+    #hero-ai-input:focus-visible {outline:none!important}
+    .search-symbol {width:14px;height:14px;position:relative;border:1.6px solid #617787;border-radius:50%;margin:0 4px 0 10px;flex:none}
+    .search-symbol::after {content:"";position:absolute;width:6px;height:2px;background:#617787;right:-5px;bottom:-2px;transform:rotate(45deg)}
+    .workflow-card {display:flex;flex-direction:column;justify-content:center}
+    .workflow-card h2 {font-size:18px;margin:0 0 14px}
+    .workflow-steps {list-style:none;padding:0;margin:0}
+    .workflow-steps li {position:relative;padding-left:20px}
+    .workflow-steps li::before {content:"";position:absolute;left:1px;top:15px;width:7px;height:7px;border-radius:50%;background:#119c91}
+    .workflow-steps li:not(:last-child)::after {content:"";position:absolute;top:24px;bottom:-12px;left:4px;width:1px;background:#bfdcd7}
+    .workflow-steps a {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;text-decoration:none;color:#172638}
+    .workflow-steps a:hover strong {color:#007d79;text-decoration:underline}
+    .workflow-steps strong {font-size:14px}
+    .workflow-steps span {font-size:12px;color:#536779}
+    .studio-hero img[alt="造一门生意封面"] {width:clamp(76px,7vw,100px);height:auto;border-radius:4px;box-shadow:0 5px 13px #24304420}
+    @media(max-width:639px) {
+      .studio-hero svg[aria-label="像素小人"] {width:96px;height:96px}
+      .floating-nav #mobile-menu-btn {min-width:40px;min-height:36px}
+      .workflow-steps a {min-height:44px}
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -557,7 +588,7 @@
 
       return `
         <!-- 1. Bright Futuristic Spatial Bento Hero -->
-        <section class="container-main px-5 sm:px-8 pt-8 pb-14">
+        <section class="studio-hero container-main px-5 sm:px-8 pt-8 pb-14">
           <div class="grid lg:grid-cols-12 gap-4">
             <!-- Main Identity + Interactive AI Prompt Console (8 cols) -->
             <div class="lg:col-span-8 bento-card p-6 sm:p-9 flex flex-col justify-between gap-7">
@@ -583,7 +614,7 @@
                     <div class="inline-flex items-center gap-2 text-lg sm:text-xl text-sky-600 font-hand">
                       <span>Handcrafted in Hangzhou · 亲手打磨</span>
                     </div>
-                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.14] text-gradient-ai font-pixel">
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.14] text-gradient-ai studio-title">
                       你好，我是侯同学
                     </h1>
                     <p class="text-base sm:text-lg text-sky-700 font-medium">
@@ -626,9 +657,9 @@
               <!-- Interactive AI Studio Prompt Bar -->
               <div class="space-y-3 pt-2">
                 <form id="hero-ai-form" class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50 border border-slate-200/90 focus-within:border-sky-400 focus-within:bg-white transition-all">
-                  <i data-lucide="sparkles" class="w-4 h-4 text-sky-500 ml-2.5 shrink-0"></i>
-                  <input id="hero-ai-input" type="text" placeholder="向我的数字工作室提问：商业机会雷达 / 373个项目 / 造一门生意…" class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none py-1.5" />
-                  <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-ai-primary shrink-0">探索</button>
+                  <span class="search-symbol" aria-hidden="true"></span>
+                  <input id="hero-ai-input" aria-label="搜索项目、文章或电子书" type="search" placeholder="搜索项目、文章或电子书" class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none py-1.5" />
+                  <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-ai-primary shrink-0">搜索</button>
                 </form>
                 <div id="hero-ai-reply" class="hidden p-3 rounded-xl bg-sky-50/60 border border-sky-200/70"></div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -647,23 +678,14 @@
 
             <!-- Right Spatial Bento Column (4 cols) -->
             <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              <!-- AI Lab Pipeline Node -->
-              <div class="bento-card p-5 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-mono-tech text-slate-500">AI WORKFLOW NODE</span>
-                  <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">ACTIVE</span>
-                </div>
-                <div class="space-y-2.5">
-                  <div class="flex items-center gap-2.5 text-xs text-slate-700 bg-slate-50/80 p-2.5 rounded-xl border border-slate-200/70">
-                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                    <span>商业需求洞察 &amp; 数据清洗</span>
-                  </div>
-                  <div class="flex items-center gap-2.5 text-xs text-slate-700 bg-slate-50/80 p-2.5 rounded-xl border border-slate-200/70">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>AI 辅助原型与独立产品交付</span>
-                  </div>
-                </div>
-              </div>
+              <section class="workflow-card bento-card p-5" aria-labelledby="workflow-title">
+                <h2 id="workflow-title">从需求到产品</h2>
+                <ol class="workflow-steps">
+                  <li><a href="projects/opportunity-radar.html"><strong>发现需求</strong><span>商业机会雷达</span></a></li>
+                  <li><a href="products/demand-validation/"><strong>验证想法</strong><span>需求验证记录表</span></a></li>
+                  <li><a href="products/"><strong>交付作品</strong><span>产品与资源</span></a></li>
+                </ol>
+              </section>
 
               <!-- Flagship Manual Quick Card -->
               <div onclick="location.href='products/build-a-business/'" class="bento-card bento-hover p-5 cursor-pointer group flex items-center gap-4">
