@@ -16,7 +16,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const urls=[];
 function page(path,title,description,body,image='/assets/avatar.jpg'){
   urls.push(path);
-  save(path.slice(1)+'index.html',`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}｜AIBEEP</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${origin+path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${origin+path}"><meta property="og:image" content="${origin+image}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/catalog.css"><link rel="stylesheet" href="/assets/folio.css"></head><body><header><a class="brand" href="/"><img src="/assets/avatar.jpg" alt="">侯同学呀</a><nav aria-label="网站导航"><a href="/products/">产品</a><a href="/lab/">实验室</a><a href="/articles/">文章</a><a href="/resources/">资源</a><a href="/about/">关于我</a></nav></header><main>${body}</main><footer>侯同学呀 · AIBEEP</footer></body></html>`);
+  const sections=[];
+  body=body.replace(/<section><h2>(.*?)<\/h2>/g,(_,name)=>{
+    const id='section-'+(sections.length+1);
+    sections.push({id,name});
+    return `<section id="${id}"><h2>${name}</h2>`;
+  });
+  if(sections.length){
+    const links=sections.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('');
+    body=body.replace('<section id="section-1">',`<div class="detail-layout"><aside aria-label="本页目录"><strong>本页目录</strong>${links}</aside><div class="detail-copy"><section id="section-1">`)+ '</div></div>';
+  }else{
+    body=body.replace(/^(<h1>.*?<\/p>)/,'<div class="section-intro">$1</div>');
+  }
+  save(path.slice(1)+'index.html',`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}｜AIBEEP</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${origin+path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${origin+path}"><meta property="og:image" content="${origin+image}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/catalog.css"><link rel="stylesheet" href="/assets/folio.css"><link rel="stylesheet" href="/assets/interior.css"></head><body class="studio-static"><header class="studio-nav"><a class="studio-brand" href="/"><b>侯</b>侯同学呀</a><nav aria-label="网站导航"><a href="/#articles">文章</a><a href="/#projects">项目</a><a href="/products/" ${path.startsWith('/products/')?'aria-current="page"':''}>产品</a><a href="/#resources">资源</a><a href="/lab/" ${path==='/lab/'?'aria-current="page"':''}>实验室</a><a href="/#about">关于</a></nav></header><main>${body}</main><footer>侯同学呀 · AIBEEP</footer></body></html>`);
 }
 const link=(url,label,download=false)=>`<a class="action" href="${esc(url)}"${download?' download':''}>${esc(label)}</a>`;
 function actions(p){

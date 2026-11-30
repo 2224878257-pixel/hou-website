@@ -263,7 +263,7 @@
       .workflow-steps a {min-height:44px}
     }
   </style>
-</head>
+<link rel="stylesheet" href="/assets/interior.css"></head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Floating Light Glass Pill Navigation -->
@@ -352,7 +352,7 @@
           status:p.status, statusType:'neutral', previewType:previews[i], urlLabel:'项目档案', url:p.href };
       }),
       articles: site.content.articles.map(a => ({ ...a, summary:a.description, date:'', readTime:'' })),
-      resources: site.content.products.map(p => ({ id:p.id, title:p.title, desc:p.description, url:p.url,
+      resources: site.content.products.map(p => ({ id:p.id, title:p.title, desc:p.description, cover:p.cover, url:p.url,
         category:p.url.includes('build-a-business')?'书籍':'模板', format:p.url.includes('build-a-business')?'PDF + EPUB':'CSV',
         priceStatus:p.price || p.status, priceTag:'free' })),
       videos: site.content.videos,
@@ -389,9 +389,9 @@
         const note = site.notes.find(n=>key==='note/'+n.slug);
         if (note) {
           state.page='article-detail';
-          document.getElementById('app-main').innerHTML = `<article class="container-article px-5 pt-10">
-            <a href="#articles">← 全部文章</a><h1>${note.title}</h1>
-            <div class="bento-card p-6 sm:p-8"><img src="assets/${note.image}" alt="" style="width:100%;max-height:300px;object-fit:contain">
+          document.getElementById('app-main').innerHTML = `<article class="interior reading-page">
+            <a href="#articles">← 全部文章</a><div class="reading-sheet"><small>${note.category}</small><h1 class="reading-title">${note.title}</h1><p>${note.description}</p>
+            <img src="assets/${note.image}" alt="" style="width:100%;max-height:300px;object-fit:contain">
             ${note.body.map(p=>`<p>${p}</p>`).join('')}</div></article>`;
           updateNavState(); window.scrollTo(0,0); return;
         }
@@ -901,8 +901,8 @@
       const cats = ['全部', ...new Set(DATA.articles.map(a=>a.category))];
       const list = DATA.articles.filter(a => state.articleCat === '全部' || a.category === state.articleCat);
       return `
-        <div class="container-main px-5 sm:px-8 pt-10 space-y-8">
-          <div class="space-y-2 border-b border-slate-200/80 pb-6">
+        <div class="interior container-main px-5 sm:px-8 pt-10 space-y-8">
+          <div class="section-intro">
             <h1 class="text-3xl font-bold tracking-tight text-slate-900">文章</h1>
             <p class="text-sm text-slate-600">商业研究、AI 工具应用与独立实践的长文记录。</p>
           </div>
@@ -917,6 +917,7 @@
           <div class="grid md:grid-cols-2 gap-5">
             ${list.map(a => `
               <article onclick="navigate('article-detail', '${a.id}')" class="bento-card bento-hover p-6 cursor-pointer flex flex-col justify-between gap-4">
+                <img loading="lazy" class="cover-strip" src="${a.cover}" alt="">
                 <div class="space-y-3">
                   <div class="flex items-center gap-2 text-xs font-mono-tech text-slate-500">
                     <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">${a.category}</span>
@@ -937,8 +938,8 @@
 
     function renderProjectsList() {
       return `
-        <div class="container-main px-5 sm:px-8 pt-10 space-y-8">
-          <div class="space-y-2 border-b border-slate-200/80 pb-6">
+        <div class="interior container-main px-5 sm:px-8 pt-10 space-y-8">
+          <div class="section-intro">
             <h1 class="text-3xl font-bold tracking-tight text-slate-900">项目与作品</h1>
             <p class="text-sm text-slate-600">亲手设计开发的 AI 工具与轻量网页产品。</p>
           </div>
@@ -969,8 +970,8 @@
       const cats = ['全部', ...new Set(DATA.resources.map(r=>r.category))];
       const list = DATA.resources.filter(r => state.resourceCat === '全部' || r.category === state.resourceCat);
       return `
-        <div class="container-main px-5 sm:px-8 pt-10 space-y-8">
-          <div class="space-y-2 border-b border-slate-200/80 pb-6">
+        <div class="interior container-main px-5 sm:px-8 pt-10 space-y-8">
+          <div class="section-intro">
             <h1 class="text-3xl font-bold tracking-tight text-slate-900">书籍与数字资源</h1>
             <p class="text-sm text-slate-600">系统整理的个人出版物、研究报告、模板与实用工具包。</p>
           </div>
@@ -984,6 +985,7 @@
           <div class="grid md:grid-cols-2 gap-5">
             ${list.map(r => `
               <div onclick="navigate('resource-detail', '${r.id}')" class="bento-card bento-hover p-6 cursor-pointer flex flex-col justify-between gap-4">
+                <img loading="lazy" class="cover-strip resource-cover" src="${r.cover}" alt="">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-mono-tech text-slate-500">${r.category} · ${r.format}</span>
@@ -1002,11 +1004,8 @@
 
     function renderAbout() {
       return `
-        <div class="container-article px-5 sm:px-6 pt-10 space-y-8">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold text-white shadow-md shrink-0" style="background: linear-gradient(135deg, #0EA5E9, #10B981);">
-              侯
-            </div>
+        <div class="interior container-article px-5 sm:px-6 pt-10 space-y-8">
+          <div class="profile-heading flex items-center gap-4"><img src="assets/avatar.jpg" alt="侯同学呀">
             <div>
               <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">关于侯同学</h1>
               <p class="text-sm font-mono-tech text-slate-500 mt-1">HANGZHOU · AI LAB · INDEPENDENT MAKER</p>
