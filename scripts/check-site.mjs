@@ -23,7 +23,8 @@ function checkLocalReference(source, value) {
 for (const file of filesIn(root).filter(file => file.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
-    checkLocalReference(file, match[1]);
+    // Inline templates resolve these paths from site-data.js at render time.
+    if (!match[1].includes('${')) checkLocalReference(file, match[1]);
   }
 }
 
@@ -39,6 +40,13 @@ checkLocalReference(join(root, 'index.html'), `assets/${data.featuredVideo.image
 checkLocalReference(join(root, 'index.html'), `assets/${data.featuredArticle.image}`);
 checkLocalReference(join(root, 'index.html'), `assets/${data.featuredBook.image}`);
 for (const download of data.featuredBook.downloads) checkLocalReference(join(root, 'index.html'), download.href);
+
+for (const items of Object.values(data.content)) {
+  for (const item of items) {
+    checkLocalReference(join(root, 'index.html'), item.cover);
+    checkLocalReference(join(root, 'index.html'), item.url);
+  }
+}
 
 if (failures.length) {
   console.error('发现失效的本地链接或资源：\n' + failures.map(item => `- ${item}`).join('\n'));
