@@ -67,3 +67,31 @@ body.marc-inner #content .pagehead {background:#edf7f6;border-radius:18px;paddin
 /* Keep interface controls on the same local type stack as their labels. */
 body :is(button,input,select,textarea) { font-family:var(--studio-sans); }
 body kbd { font-family:var(--studio-sans); }
+@font-face {
+  font-family: "Studio Pixel";
+  src: url("./fonts/studio-pixel.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Long Cang Studio";
+  src: url("./fonts/long-cang.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --studio-pixel:"Studio Pixel",var(--studio-sans); }
+body .studio-title, body .font-pixel, body .font-mono-tech,
+body #app-main h1, body #app-main section > div > h2,
+body .section-intro h1, body .reading-title, body.studio-static main h1,
+body .workflow-card h2,body .studio-brand b,body.marc-inner .pagehead h1 {
+  font-family:var(--studio-pixel);
+  font-weight:400;
+  letter-spacing:0;
+}
+body .font-hand,body .studio-hero .font-hand {
+  font-family:"Long Cang Studio",var(--studio-sans);
+  font-size:clamp(23px,2vw,31px);
+  font-weight:400;
+  letter-spacing:.015em;
+  line-height:1.25;
+}
