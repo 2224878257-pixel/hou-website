@@ -280,19 +280,16 @@
         <!-- Desktop Nav Pills -->
         <nav class="hidden md:flex items-center gap-1" aria-label="主导航">
           <button type="button" data-nav="home" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">首页</button>
-          <button type="button" data-nav="articles" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">文章</button>
-          <button type="button" data-nav="projects" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">项目</button>
-          <button type="button" data-nav="resources" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">资源</button>
-          <button type="button" data-nav="about" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">关于</button>
+<a class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]" href="/products/">产品</a>
+<button type="button" data-nav="articles" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">文章</button>
+<a class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]" href="/lab/">实验室</a>
+<button type="button" data-nav="about" class="nav-pill-item px-3 py-1 text-xs sm:text-[13px]">关于</button>
         </nav>
 
         <!-- Right Status / Mobile Toggle -->
         <div class="flex items-center gap-2">
-          <button type="button" data-nav="about" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech bg-sky-50 border border-sky-200/70 text-sky-700 hover:bg-sky-100/70 transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>AI LAB</span>
-          </button>
-          <button type="button" id="mobile-menu-btn" class="md:hidden p-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700" aria-label="打开菜单">
+          <a class="mobile-product" href="/products/">产品</a>
+          <button type="button" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-btn" class="md:hidden p-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700" aria-label="打开菜单">
             <i data-lucide="menu" class="w-4 h-4"></i>
           </button>
         </div>
@@ -303,10 +300,10 @@
     <div id="mobile-menu" class="hidden md:hidden pointer-events-auto max-w-md mx-auto mt-2 floating-nav rounded-2xl p-2">
       <div class="grid grid-cols-5 gap-1">
         <button type="button" data-nav="home" class="nav-pill-item py-2 text-xs text-center">首页</button>
-        <button type="button" data-nav="articles" class="nav-pill-item py-2 text-xs text-center">文章</button>
-        <button type="button" data-nav="projects" class="nav-pill-item py-2 text-xs text-center">项目</button>
-        <button type="button" data-nav="resources" class="nav-pill-item py-2 text-xs text-center">资源</button>
-        <button type="button" data-nav="about" class="nav-pill-item py-2 text-xs text-center">关于</button>
+<a class="nav-pill-item py-2 text-xs text-center" href="/products/">产品</a>
+<button type="button" data-nav="articles" class="nav-pill-item py-2 text-xs text-center">文章</button>
+<a class="nav-pill-item py-2 text-xs text-center" href="/lab/">实验室</a>
+<button type="button" data-nav="about" class="nav-pill-item py-2 text-xs text-center">关于</button>
       </div>
     </div>
   </header>
@@ -378,6 +375,7 @@
       }
       location.hash = page;
       document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded','false');
     }
 
     function route() {
@@ -654,7 +652,7 @@
               </div>
 
               <!-- Interactive AI Studio Prompt Bar -->
-              <div class="space-y-3 pt-2">
+              <div class="hero-tools space-y-3 pt-2"><button type="button" class="mobile-search-toggle" aria-expanded="false" aria-controls="hero-ai-form">搜索本站</button>
                 <form id="hero-ai-form" class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50 border border-slate-200/90 focus-within:border-sky-400 focus-within:bg-white transition-all">
                   <span class="search-symbol" aria-hidden="true"></span>
                   <input id="hero-ai-input" aria-label="搜索项目、文章或电子书" type="search" placeholder="搜索项目、文章或电子书" class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none py-1.5" />
@@ -687,11 +685,12 @@
               </section>
 
               <!-- Flagship Manual Quick Card -->
-              <div onclick="location.href='products/build-a-business/'" class="bento-card bento-hover p-5 cursor-pointer group flex items-center gap-4">
+              <div class="featured-book bento-card p-5 flex items-center gap-4">
                 <img src="assets/book-build-a-business.webp" width="72" height="100" style="object-fit:contain" alt="造一门生意封面"><div class="space-y-1.5 min-w-0 flex-1">
-                  <span class="text-[10px] font-mono-tech text-sky-600 font-medium tracking-wide">FLAGSHIP BOOK</span>
+                  <span class="text-[10px] font-mono-tech text-sky-600 font-medium tracking-wide">原创电子书</span>
                   <div class="text-[13.5px] font-semibold text-slate-900 leading-snug">《造一门生意：从想法到第一笔收入》</div>
-                  <div class="text-xs text-slate-500">PDF / EPUB · 查看下载 →</div>
+                  <div class="book-actions"><a href="products/build-a-business/">书籍介绍</a>
+                    ${site.featuredBook.downloads.map(d=>`<a download href="${d.href}">${d.label}</a>`).join('')}</div>
                 </div>
               </div>
             </div>
@@ -1087,6 +1086,12 @@
 
       const aiForm = document.getElementById('hero-ai-form');
       if (aiForm) {
+        const toggle = main.querySelector('.mobile-search-toggle');
+        toggle.onclick = () => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(open));
+          if (open) aiForm.querySelector('input').focus();
+        };
         aiForm.addEventListener('submit', (e) => {
           e.preventDefault();
           const val = document.getElementById('hero-ai-input').value;
@@ -1110,7 +1115,7 @@
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.toggle('hidden')));
       });
 
       window.addEventListener('hashchange', route);
