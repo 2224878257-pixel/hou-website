@@ -95,3 +95,34 @@ body .font-hand,body .studio-hero .font-hand {
   letter-spacing:.015em;
   line-height:1.25;
 }
+
+/* Hou brand palette. Darker vermilion provides contrast for small text. */
+:root {
+  --brand:#d45445; --brand-text:#a63d31; --brand-tint:#faeeea;
+  --brand-paper:#faf8f5; --brand-ink:#222; --brand-line:#e5dfda;
+}
+html body,html body.studio-static,html body.marc-inner {
+  color:var(--brand-ink);background-color:var(--brand-paper);
+  background-image:linear-gradient(90deg,#22222208 1px,transparent 1px),linear-gradient(#22222208 1px,transparent 1px);
+  background-size:44px 44px;
+}
+body #app-main .bento-card,body .floating-nav,body .reading-sheet,body .detail-copy {background-color:white;border-color:var(--brand-line)}
+body .text-gradient-ai {background:none;color:var(--brand-ink);-webkit-text-fill-color:currentColor}
+body :is([class*="text-sky-"],[class*="text-emerald-"],[class*="text-indigo-"]),body .reading-sheet small,body .studio-static .case-paper h2 {color:var(--brand-text)}
+body :is([class*="bg-sky-50"],[class*="bg-emerald-50"]) {background-color:var(--brand-tint)}
+body :is([class*="border-sky-"],[class*="border-emerald-"]) {border-color:#e7beb5}
+body :is(.bg-sky-500,.bg-emerald-500,.bg-sky-300,.studio-brand b) {background:var(--brand)}
+body :is(.btn-ai-primary,.filters button[aria-pressed=true],.actions .action:last-child) {background:var(--brand-text);color:white;box-shadow:none}
+body .btn-ai-primary:hover {background:#863126}
+body :is(.section-intro,.studio-static .section-intro,.interior .section-intro) {background:#fff;border-color:var(--brand-line);border-left-color:var(--brand)}
+body :is(.section-intro h1,.workflow-steps a,.studio-nav .studio-brand,.text-slate-900,.text-slate-800) {color:var(--brand-ink)}
+body :is(.studio-nav nav a[aria-current],.nav-pill-active) {background:#222;color:white}
+body :is(.bg-slate-50,.interior .cover-strip,.studio-static .hero img) {background-color:var(--brand-paper)}
+body :is(.workflow-steps span,.text-slate-500,.text-slate-400,.reading-sheet p,.section-intro p) {color:#68635f}
+body .workflow-steps li::before {background:var(--brand)}
+body .workflow-steps li:not(:last-child)::after {background:#dfc3bb}
+body .workflow-steps a:hover strong,body .detail-layout aside a:hover,body.studio-static .case-paper h2 {color:var(--brand-text)}
+body :is(.workflow-card h2,.font-mono-tech) {font-family:var(--studio-sans)}
+body .font-mono-tech {letter-spacing:.035em}
+body .studio-hero .font-hand,body .font-hand {color:var(--brand-text)}
+body :focus-visible {outline-color:var(--brand-text)!important}
