@@ -239,12 +239,6 @@
     .studio-hero .btn-ai-ghost {border-width:1px}
     .studio-hero .font-hand {font-size:15px;font-weight:500}
     .studio-hero {padding-bottom:1.25rem}
-    #hero-ai-form {background:#fff}
-    #hero-ai-input {min-width:0;border:0;font-family:inherit;line-height:1.6}
-    #hero-ai-form:focus-within {outline:2px solid #0284c7;outline-offset:2px}
-    #hero-ai-input:focus-visible {outline:none!important}
-    .search-symbol {width:14px;height:14px;position:relative;border:1.6px solid #617787;border-radius:50%;margin:0 4px 0 10px;flex:none}
-    .search-symbol::after {content:"";position:absolute;width:6px;height:2px;background:#617787;right:-5px;bottom:-2px;transform:rotate(45deg)}
     .workflow-card {display:flex;flex-direction:column;justify-content:center}
     .workflow-card h2 {font-size:18px;margin:0 0 14px}
     .workflow-steps {list-style:none;padding:0;margin:0}
@@ -449,29 +443,6 @@
     }
 
     // ==================== Hero AI Quick Navigator ====================
-    function handleAiPrompt(query) {
-      const q = query.trim();
-      if (!q) return;
-      const entries = [...DATA.projects.map(p=>[p.name,p.url]), ...DATA.articles.map(a=>[a.title,a.url]), ...DATA.resources.map(r=>[r.title,r.url])];
-      const match = entries.find(([title])=>title.toLowerCase().includes(q.toLowerCase()));
-      if (match) renderAiResponse(match[0],'查看详情',()=>location.href=match[1]);
-      else renderAiResponse('没有找到相关内容。','浏览项目',()=>navigate('projects'));
-    }
-
-    function renderAiResponse(text, btnLabel, onClickFn) {
-      const box = document.getElementById('hero-ai-reply');
-      if (!box) return;
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="flex items-start justify-between gap-3">
-          <p class="text-xs text-slate-700 leading-relaxed">${text}</p>
-          <button type="button" id="hero-ai-jump" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200 shrink-0 hover:bg-sky-100 transition-colors">${btnLabel} →</button>
-        </div>
-      `;
-      document.getElementById('hero-ai-jump').addEventListener('click', onClickFn);
-    }
-
-    // ==================== Light Futuristic UI Mockups ====================
     function renderProjectVisual(type, compact = false) {
       const heightClass = compact ? 'h-44' : 'h-56 sm:h-60';
       if (type === 'radar') {
@@ -622,31 +593,12 @@
                   </div>
 
                   <div class="shrink-0 flex items-center justify-center self-start sm:self-center">
-                    <img class="studio-portrait" src="assets/avatar.jpg" width="128" height="128" alt="侯同学呀的个人头像">
+                    <a href="#about" class="portrait-frame" aria-label="关于侯同学"><img class="studio-portrait" src="assets/avatar.jpg" width="128" height="128" alt="侯同学的真人肖像"></a>
                   </div>
                 </div>
               </div>
 
-              <!-- Interactive AI Studio Prompt Bar -->
-              <div class="hero-tools space-y-3 pt-2"><button type="button" class="mobile-search-toggle" aria-expanded="false" aria-controls="hero-ai-form">搜索本站</button>
-                <form id="hero-ai-form" class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-50 border border-slate-200/90 focus-within:border-sky-400 focus-within:bg-white transition-all">
-                  <span class="search-symbol" aria-hidden="true"></span>
-                  <input id="hero-ai-input" aria-label="搜索项目、文章或电子书" type="search" placeholder="搜索项目、文章或电子书" class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none py-1.5" />
-                  <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-ai-primary shrink-0">搜索</button>
-                </form>
-                <div id="hero-ai-reply" class="hidden p-3 rounded-xl bg-sky-50/60 border border-sky-200/70"></div>
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                  <button type="button" data-nav="projects" class="px-4 py-2 btn-ai-primary inline-flex items-center gap-1.5">
-                    <span>查看作品</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button type="button" data-nav="articles" class="px-4 py-2 btn-ai-ghost inline-flex items-center gap-1.5">
-                    <span>阅读文章</span>
-                  </button>
-                  <button type="button" onclick="handleAiPrompt('商业机会雷达')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors">✦ 机会雷达</button>
-                  <button type="button" onclick="handleAiPrompt('造一门生意')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors">✦ 造一门生意</button>
-                </div>
-              </div>
+              <div class="portrait-links"><a href="/products/">浏览产品 →</a><a href="#articles">阅读文章</a></div>
             </div>
 
             <!-- Right Spatial Bento Column (4 cols) -->
@@ -1059,21 +1011,6 @@
         });
         main.querySelector('#empty-search').hidden = count > 0;
       };
-
-      const aiForm = document.getElementById('hero-ai-form');
-      if (aiForm) {
-        const toggle = main.querySelector('.mobile-search-toggle');
-        toggle.onclick = () => {
-          const open = toggle.getAttribute('aria-expanded') !== 'true';
-          toggle.setAttribute('aria-expanded', String(open));
-          if (open) aiForm.querySelector('input').focus();
-        };
-        aiForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = document.getElementById('hero-ai-input').value;
-          handleAiPrompt(val);
-        });
-      }
 
       document.querySelectorAll('main div[onclick], main article[onclick]').forEach(card => {
         card.tabIndex = 0;

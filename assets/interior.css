@@ -126,19 +126,19 @@ body :focus-visible {outline-color:var(--brand-text)!important}
 .featured-book {order:-1}
 @media(max-width:767px){.mobile-product{display:inline-block;padding:7px 12px;border-radius:18px;background:var(--brand-tint);color:var(--brand-text)}}
 @media(max-width:639px){
- .studio-hero .hero-tools {display:none}
- .studio-hero .sm\:flex-row {display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;gap:8px}
- .studio-hero .studio-portrait {width:54px;height:54px}
+ .studio-hero .sm\:flex-row {display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:8px}
  .studio-hero .featured-book {align-items:center}
  .studio-hero .featured-book img {width:80px}
  .book-actions a {padding:9px 6px}
 }
-.mobile-search-toggle {display:none}
 @media(max-width:639px){
- .studio-hero .hero-tools {display:block;padding:0}
- .mobile-search-toggle {display:inline-block;color:var(--brand-text);padding:6px 0}
- .hero-tools .mobile-search-toggle[aria-expanded=false] ~ form,.hero-tools .mobile-search-toggle[aria-expanded=false] ~ #hero-ai-reply,.hero-tools > .flex-wrap {display:none}
 }
 
-.studio-portrait {display:block;width:128px;height:128px;object-fit:cover;border-radius:50%}
 body #app-main h1,body #app-main h2,body.studio-static main h1 {font-weight:700}
+
+.portrait-frame {position:relative;display:block;width:clamp(90px,12vw,164px);padding:5px;background:white;border:1px solid #e2d7ce;border-radius:20px 20px 5px 20px;box-shadow:4px 5px 0 #f2dcd6;transform:rotate(2deg)}
+.studio-portrait {display:block;width:100%;height:auto;border-radius:15px 15px 2px 15px}
+.portrait-links {display:flex;align-items:center;gap:20px}
+.portrait-links a {font-size:14px;color:var(--brand-text);text-decoration:none}
+.portrait-links a:first-child {padding:9px 16px;border-radius:10px;background:var(--brand-text);color:white}
+.portrait-links a:hover {text-decoration:underline}
