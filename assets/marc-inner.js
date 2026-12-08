@@ -1,12 +1,12 @@
 /* Keep all existing routes and page content, share the personal navigation. */
 (()=>{
- const primary=[['home','首页'],['products','产品'],['lab','实验室'],['notes','文章'],['videos','视频'],['books','书籍']];
+ const primary=[['home','首页'],['products','产品'],['articles','文章'],['lab','实验室'],['about','关于']];
  const extra=[['research','商业研究'],['store','资源下载'],['tools','工具推荐'],['growth','商业合作'],['about','关于我']];
  const navLinks=(items,prefix)=>items.map(([id,label])=>`<a href="${['products','lab'].includes(id)?'/'+id+'/':prefix+'#'+id}" data-route="${id}">${label}</a>`).join('');
  if(document.getElementById('content')){
    const header=document.querySelector('main>header');
    const brand=document.createElement('a');brand.className='inner-brand';brand.href='#home';brand.innerHTML='<img src="assets/avatar.jpg" alt="">侯同学呀';
-   const nav=document.createElement('nav');nav.className='inner-nav';nav.setAttribute('aria-label','网站导航');nav.innerHTML=navLinks(primary,'')+`<details><summary>更多</summary><div class="inner-more">${navLinks(extra,'')}</div></details>`;
+   const nav=document.createElement('nav');nav.className='inner-nav';nav.setAttribute('aria-label','网站导航');nav.innerHTML=navLinks(primary,'/')+`<details><summary>更多</summary><div class="inner-more">${navLinks(extra,'')}</div></details>`;
    header.prepend(brand,nav);
    function sync(){const hash=location.hash.slice(1)||'home';document.body.classList.toggle('marc-inner',hash!=='home');nav.querySelectorAll('a').forEach(a=>{if(a.dataset.route===hash||a.dataset.route==='notes'&&hash.startsWith('note/')||a.dataset.route==='global'&&hash.startsWith('global/'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});nav.querySelector('details').open=false;}
    addEventListener('hashchange',sync);sync();

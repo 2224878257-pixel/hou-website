@@ -124,6 +124,7 @@ window.HOU_SITE = {
     {
       ...defaults, id: 'book-business', slug: 'build-a-business', name: book.title,
       category: '数字商品', icon: '书', image: '/assets/' + book.image,
+      contents: ["第一部分 看懂生意","第二部分 找到机会","第三部分 把想法变成产品","第四部分 让客户愿意付钱","第五部分 把生意做长久"],
       summary: book.description, description: '围绕从想法到第一笔收入的过程，讨论如何选择并验证一个小生意。',
       features: ['PDF 固定版式阅读', 'EPUB 电子书阅读'], audience: '正在选择创业方向、准备验证第一个想法的读者。',
       tutorial: '按阅读设备选择格式。电脑可用 PDF 阅读器，手机或电子书阅读器可导入 EPUB。',
@@ -153,4 +154,14 @@ window.HOU_SITE = {
       seo: { title: sheet.name + ' · CSV 模板下载', description: sheet.desc, image: '/assets/validation-preview.png' }
     }
   ];
+  const item = (id,title,description,category,status,cover,url,commerce={}) =>
+    ({id,title,description:description||'',category:category||'',status:status||'',cover:cover||'',url:url||'',...commerce});
+  site.content = {
+    products: site.catalog.map(p=>item(p.id,p.name,p.summary,p.category,p.status,p.image,'/products/'+p.slug+'/',{price:p.price,deliveryType:p.downloads?.length?'文件下载':'',purchaseUrl:p.purchase||''})),
+    articles: [site.featuredArticle,...site.notes].map(p=>item(p.slug||'373',p.title,p.description,p.category,'','assets/'+p.image,p.href||'#note/'+p.slug)),
+    videos: [item('douyin-373',site.featuredVideo.title,site.featuredVideo.description,'抖音','','assets/'+site.featuredVideo.image,site.featuredVideo.href)],
+    books: [item('build-a-business',book.title,book.description,'电子书','','assets/'+book.image,'/products/build-a-business/',{price:'免费',deliveryType:'PDF / EPUB',purchaseUrl:''})],
+    services: [['ads','广告投放诊断','梳理素材、渠道与转化问题，整理优先测试清单。'],['design','设计服务','按需求制作广告素材或落地页设计稿。'],['automation','AI 自动化定制','梳理重复操作，交付流程方案或可运行原型。']].map(([id,t,d])=>item(id,t,d,'服务','','','#growth',{price:'',deliveryType:'按需求约定',purchaseUrl:''})),
+    projects: site.projects.map(p=>item(p.href.split('/').pop().replace('.html',''),p.name,p.description,p.kind,p.status,'',p.href))
+  };
 }

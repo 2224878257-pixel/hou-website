@@ -1,0 +1,144 @@
+:root { --studio-sans: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+/* Shared interior layouts: listings, reading pages and project archives. */
+.interior, .studio-static, body.marc-inner {
+  --interior-ink:#102434;
+  --interior-accent:#087f79;
+  --interior-line:#dce6ea;
+  font-family:var(--studio-sans);
+}
+.interior .section-intro,.studio-static .section-intro {
+  background:#edf7f6; border:1px solid #d4e7e5; border-left:4px solid #12a092;
+  padding:clamp(21px,3.2vw,43px); border-radius:18px;
+}
+.section-intro h1,.reading-title {margin:0; font-size:clamp(29px,3.4vw,46px);letter-spacing:-.045em;line-height:1.2;color:#102434}
+.section-intro p {margin:12px 0 0;line-height:1.7;color:#48616c}
+.interior .bento-card h2,.interior .bento-card h3 {margin-block:8px}
+.interior .bento-card p {line-height:1.8}
+.interior .cover-strip {display:block;width:100%;height:155px;object-fit:contain;background:#f0f5f7;border-radius:11px}
+.interior .resource-cover {height:200px;padding:12px}
+.interior input[type=search] {max-width:100%;min-width:0;padding:9px 14px;font:inherit;font-size:14px}
+.reading-page {width:min(740px,calc(100% - 36px));margin:38px auto 0}
+.reading-page > a,.studio-static main > a:first-child {color:#09766e;font-size:14px}
+.reading-sheet {background:white;border:1px solid #dce6ea;border-radius:20px;padding:clamp(22px,4vw,52px);margin-top:16px}
+.reading-sheet small {color:#087f79}.reading-sheet h1 {margin:12px 0 22px}
+.reading-sheet img {display:block;max-width:100%;max-height:320px;margin:25px auto}
+.reading-sheet p {line-height:1.95;color:#344854}
+body.studio-static {margin:0;color:#102434;background-color:#f6f8fb}
+body.studio-static > .studio-nav {position:relative;inset:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;width:min(768px,calc(100% - 32px));margin:16px auto 44px;padding:9px 16px;background:white;border:1px solid #dce6ea;border-radius:24px;box-shadow:0 7px 20px #14253009}
+.studio-nav a {text-decoration:none;color:#40586a;font:500 14px/1.5 Inter,"Microsoft YaHei",sans-serif}
+.studio-nav .studio-brand {display:flex;gap:8px;align-items:center;font-weight:700;color:#102434}
+.studio-brand b {background:#0b9d99;color:white;border-radius:50%;padding:4px 8px}
+.studio-nav nav {display:flex;flex-wrap:wrap;gap:4px}.studio-nav nav a {padding:5px 10px;border-radius:18px}
+.studio-nav nav a:is(:hover,[aria-current=page]) {background:#152537;color:white}
+.studio-static main:not(.frame),.studio-static .page-layout.wrap {box-sizing:border-box;width:min(1140px,100%);max-width:none;margin:auto;padding:0 clamp(18px,3vw,32px) 48px}
+.studio-static .grid {gap:18px;margin-top:24px}
+.studio-static .grid article,.studio-static .archive-card,.studio-static .case-paper {background:white;border:1px solid #dce6ea;border-radius:18px;box-shadow:0 4px 20px #18283806}
+.studio-static .grid article {padding:24px}.studio-static .grid article h2 {margin:12px 0}
+.studio-static .grid article small {color:#087f79}.studio-static .action {border-radius:10px}
+.studio-static .hero {border:1px solid #dce6ea;background:#fff;border-radius:20px;padding:clamp(22px,4vw,46px);gap:24px}
+.studio-static .hero img {background:#eff5f7;padding:16px;box-sizing:border-box}
+.detail-layout {display:grid;grid-template-columns:minmax(155px,210px) minmax(0,740px);gap:clamp(18px,4vw,54px)}
+.detail-layout aside {align-self:start;position:sticky;top:18px;background:#fff;padding:18px;border:1px solid #dce6ea;border-radius:14px}
+.detail-layout aside a {display:block;padding:5px 0;color:#49616d;text-decoration:none;font-size:14px}
+.detail-layout aside a:hover {color:#087f79;text-decoration:underline}
+.detail-copy {background:#fff;border:1px solid #dce6ea;border-radius:18px;padding:4px clamp(18px,3vw,38px)}
+.detail-copy section {padding:14px 0;border:0;border-bottom:1px solid #e6edef;scroll-margin-top:20px}
+.detail-copy section:last-child {border:0}.detail-copy h2 {font-size:20px}
+.studio-static .case-paper {max-width:760px;margin:24px auto;padding:clamp(20px,4vw,46px)}
+.studio-static .case-paper h2 {color:#087f79;font-size:21px;margin-top:30px}
+.studio-static .case-paper p {line-height:1.9}
+.interior .profile-heading {border-bottom:1px solid #dce6ea;padding-bottom:22px}
+.interior .profile-heading img {width:68px;height:68px;object-fit:cover;border-radius:18px}
+body.marc-inner #content .pagehead {background:#edf7f6;border-radius:18px;padding:24px;border:1px solid #d4e7e5}
+@media(max-width:700px){
+  body.studio-static > .studio-nav {gap:6px;margin-bottom:24px;border-radius:16px}
+  .studio-nav nav {width:100%}.studio-nav nav a {padding:6px 8px}
+  .detail-layout {grid-template-columns:1fr}.detail-layout aside {position:static}
+  .detail-layout aside a {display:inline-block;margin-right:14px}
+  .interior input[type=search] {width:100%;margin:6px 0 0}
+}
+.studio-static .section-intro .page-desc {color:#475b68}
+.studio-static.editorial .poster {max-width:100%;min-width:0;transform:none;box-sizing:border-box}
+.studio-static.editorial .poster img {width:100%;max-width:100%;object-fit:contain;transform:none}
+.studio-static.editorial .opening {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:#fff;border:1px solid #dce6ea;border-radius:20px;padding:clamp(20px,4vw,48px)}
+.studio-static.editorial :is(.index,.selected-work,.personal) {background:#fff;border:1px solid #dce6ea;border-radius:18px;padding:clamp(20px,3vw,36px);margin-block:24px}
+@media(max-width:700px){.studio-static.editorial .opening{grid-template-columns:1fr}}
+
+/* Keep interface controls on the same local type stack as their labels. */
+body :is(button,input,select,textarea) { font-family:var(--studio-sans); }
+body kbd { font-family:var(--studio-sans); }
+@font-face {
+  font-family: "Long Cang Studio";
+  src: url("./fonts/long-cang.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+body .studio-title, body .font-pixel, body .font-mono-tech,
+body #app-main h1, body #app-main section > div > h2,
+body .section-intro h1, body .reading-title, body.studio-static main h1,
+body .workflow-card h2,body .studio-brand b,body.marc-inner .pagehead h1 {
+  font-family:var(--studio-sans);
+  font-weight:400;
+  letter-spacing:0;
+}
+body .font-hand,body .studio-hero .font-hand {
+  font-family:"Long Cang Studio",var(--studio-sans);
+  font-size:clamp(23px,2vw,31px);
+  font-weight:400;
+  letter-spacing:.015em;
+  line-height:1.25;
+}
+
+/* Hou brand palette. Darker vermilion provides contrast for small text. */
+:root {
+  --brand:#d45445; --brand-text:#a63d31; --brand-tint:#faeeea;
+  --brand-paper:#faf8f5; --brand-ink:#222; --brand-line:#e5dfda;
+}
+html body,html body.studio-static,html body.marc-inner {
+  color:var(--brand-ink);background-color:var(--brand-paper);
+  background-image:linear-gradient(90deg,#22222208 1px,transparent 1px),linear-gradient(#22222208 1px,transparent 1px);
+  background-size:44px 44px;
+}
+body #app-main .bento-card,body .floating-nav,body .reading-sheet,body .detail-copy {background-color:white;border-color:var(--brand-line)}
+body .text-gradient-ai {background:none;color:var(--brand-ink);-webkit-text-fill-color:currentColor}
+body :is([class*="text-sky-"],[class*="text-emerald-"],[class*="text-indigo-"]),body .reading-sheet small,body .studio-static .case-paper h2 {color:var(--brand-text)}
+body :is([class*="bg-sky-50"],[class*="bg-emerald-50"]) {background-color:var(--brand-tint)}
+body :is([class*="border-sky-"],[class*="border-emerald-"]) {border-color:#e7beb5}
+body :is(.bg-sky-500,.bg-emerald-500,.bg-sky-300,.studio-brand b) {background:var(--brand)}
+body :is(.btn-ai-primary,.filters button[aria-pressed=true],.actions .action:last-child) {background:var(--brand-text);color:white;box-shadow:none}
+body .btn-ai-primary:hover {background:#863126}
+body :is(.section-intro,.studio-static .section-intro,.interior .section-intro) {background:#fff;border-color:var(--brand-line);border-left-color:var(--brand)}
+body :is(.section-intro h1,.workflow-steps a,.studio-nav .studio-brand,.text-slate-900,.text-slate-800) {color:var(--brand-ink)}
+body :is(.studio-nav nav a[aria-current],.nav-pill-active) {background:#222;color:white}
+body :is(.bg-slate-50,.interior .cover-strip,.studio-static .hero img) {background-color:var(--brand-paper)}
+body :is(.workflow-steps span,.text-slate-500,.text-slate-400,.reading-sheet p,.section-intro p) {color:#68635f}
+body .workflow-steps li::before {background:var(--brand)}
+body .workflow-steps li:not(:last-child)::after {background:#dfc3bb}
+body .workflow-steps a:hover strong,body .detail-layout aside a:hover,body.studio-static .case-paper h2 {color:var(--brand-text)}
+body :is(.workflow-card h2,.font-mono-tech) {font-family:var(--studio-sans)}
+body .font-mono-tech {letter-spacing:.035em}
+body .studio-hero .font-hand,body .font-hand {color:var(--brand-text)}
+body :focus-visible {outline-color:var(--brand-text)!important}
+.floating-nav .nav-pill-item[href],.mobile-product {text-decoration:none;color:#473e39;font:inherit;font-size:13px}
+.mobile-product {display:none}
+.book-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.book-actions a {text-decoration:none;font-size:13px;color:var(--brand-text);padding:6px 8px;border-radius:7px;background:var(--brand-tint)}
+.featured-book {order:-1}
+@media(max-width:767px){.mobile-product{display:inline-block;padding:7px 12px;border-radius:18px;background:var(--brand-tint);color:var(--brand-text)}}
+@media(max-width:639px){
+ .studio-hero .sm\:flex-row {display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:8px}
+ .studio-hero .featured-book {align-items:center}
+ .studio-hero .featured-book img {width:80px}
+ .book-actions a {padding:9px 6px}
+}
+@media(max-width:639px){
+}
+
+body #app-main h1,body #app-main h2,body.studio-static main h1 {font-weight:700}
+
+.portrait-frame {position:relative;display:block;width:clamp(90px,12vw,164px);padding:5px;background:white;border:1px solid #e2d7ce;border-radius:20px 20px 5px 20px;box-shadow:4px 5px 0 #f2dcd6;transform:rotate(2deg)}
+.studio-portrait {display:block;width:100%;height:auto;border-radius:15px 15px 2px 15px}
+.portrait-links {display:flex;align-items:center;gap:20px}
+.portrait-links a {font-size:14px;color:var(--brand-text);text-decoration:none}
+.portrait-links a:first-child {padding:9px 16px;border-radius:10px;background:var(--brand-text);color:white}
+.portrait-links a:hover {text-decoration:underline}
