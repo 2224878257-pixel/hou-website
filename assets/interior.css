@@ -68,23 +68,16 @@ body.marc-inner #content .pagehead {background:#edf7f6;border-radius:18px;paddin
 body :is(button,input,select,textarea) { font-family:var(--studio-sans); }
 body kbd { font-family:var(--studio-sans); }
 @font-face {
-  font-family: "Studio Pixel";
-  src: url("./fonts/studio-pixel.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: "Long Cang Studio";
   src: url("./fonts/long-cang.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
-:root { --studio-pixel:"Studio Pixel",var(--studio-sans); }
 body .studio-title, body .font-pixel, body .font-mono-tech,
 body #app-main h1, body #app-main section > div > h2,
 body .section-intro h1, body .reading-title, body.studio-static main h1,
 body .workflow-card h2,body .studio-brand b,body.marc-inner .pagehead h1 {
-  font-family:var(--studio-pixel);
+  font-family:var(--studio-sans);
   font-weight:400;
   letter-spacing:0;
 }
@@ -135,7 +128,7 @@ body :focus-visible {outline-color:var(--brand-text)!important}
 @media(max-width:639px){
  .studio-hero .hero-tools {display:none}
  .studio-hero .sm\:flex-row {display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;gap:8px}
- .studio-hero svg[aria-label="像素小人"] {width:54px;height:54px}
+ .studio-hero .studio-portrait {width:54px;height:54px}
  .studio-hero .featured-book {align-items:center}
  .studio-hero .featured-book img {width:80px}
  .book-actions a {padding:9px 6px}
@@ -146,3 +139,6 @@ body :focus-visible {outline-color:var(--brand-text)!important}
  .mobile-search-toggle {display:inline-block;color:var(--brand-text);padding:6px 0}
  .hero-tools .mobile-search-toggle[aria-expanded=false] ~ form,.hero-tools .mobile-search-toggle[aria-expanded=false] ~ #hero-ai-reply,.hero-tools > .flex-wrap {display:none}
 }
+
+.studio-portrait {display:block;width:128px;height:128px;object-fit:cover;border-radius:50%}
+body #app-main h1,body #app-main h2,body.studio-static main h1 {font-weight:700}
