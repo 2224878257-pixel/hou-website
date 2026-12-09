@@ -1,7 +1,7 @@
 // Homepage presentation. Existing detail routes and product dialogs remain intact.
 const homeSections = () => `
  <div class="marc-layout">
-  <div class="marc-profile"><img src="assets/avatar.jpg" alt="侯同学本人" class="marc-avatar"><h1>侯同学呀</h1>
+  <div class="marc-profile"><img src="assets/avatar-small.webp" alt="侯同学本人" class="marc-avatar"><h1>侯同学呀</h1>
    <p>8年互联网广告营销经验，目前在研究 AI、商业增长和互联网生意。</p>
    <p>喜欢用 AI 做一些实用的工具，研究不同的商业项目，也会记录自己亲自尝试的过程和结果。</p>
    <p>欢迎交流，一起做点有意思的事。</p>
