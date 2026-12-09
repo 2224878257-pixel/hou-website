@@ -28,7 +28,7 @@ else if(id==='store')html=head('资源下载','只展示已经可以直接下载
 else if(id==='tools')html=head('工具推荐','公开研究入口，暂未配置联盟推广链接。')+list(external.map(x=>row(x[0],x[1],x[3],x[2],'tools')));
 else if(id==='growth')html=head('商业合作','基于8年广告营销经验，关注真实业务问题与可验证的增长结果。')+grid(['广告投放诊断','素材与转化链路分析','增长方案与实战陪跑','AI工具与内容合作'].map(t=>tile(t,'具体范围、交付与费用按需求沟通。','growth','#about')))+section('合作方式',`<div class="card"><h3>先沟通需求</h3><p>请说明业务、目标、现有问题与期望交付。当前通过 X 私信交流，不承诺效果或未确认的交付时间。</p><div class="actions"><a class="btn primary" href="https://x.com/LaohouGrowth" target="_blank" rel="noopener">联系侯同学 ↗</a></div></div>`);
 else if(id==='about')html=head('关于我','侯同学呀 · 独立创作者')+`<div class="article"><img class="profilephoto" src="assets/avatar.jpg" alt="侯同学本人" width="116" height="116"><h2>你好，我是侯同学。</h2><p>8年互联网广告营销经验，关注AI工具、商业增长和互联网生意。喜欢把遇到的问题做成工具，把实践过程记录下来。</p><h2>联系与合作</h2><p>欢迎交流AI应用、广告投放、数字产品与出海探索。</p><div class="actions"><a class="btn primary" href="https://x.com/LaohouGrowth" target="_blank" rel="noopener">X / Twitter ↗</a><a class="btn" href="https://github.com/2224878257-pixel" target="_blank" rel="noopener">GitHub ↗</a></div></div>`;
-else html=head('页面不存在','请通过导航继续探索。');content.innerHTML=html;document.title=route.title+'｜侯同学呀';}
+else html=head('页面不存在','请通过导航继续探索。');content.innerHTML=html;document.title=id==='home'?document.querySelector('meta[property="og:title"]').content:route.title+'｜侯同学呀';}
 function search(){
   modal('搜索内容','<input id="query" type="search" placeholder="搜索产品、文章、工具…" aria-label="搜索内容"><div id="results" aria-live="polite"></div>');
   const items=[
