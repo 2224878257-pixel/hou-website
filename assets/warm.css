@@ -17,12 +17,15 @@ i{display:inline-grid;place-items:center;color:var(--red);border:1.6px solid;bor
 .logo i{padding:5px 1px;font-size:16px}
 a{color:inherit;text-decoration:none}
 nav{gap:34px}
-a:hover,button:hover,.line a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+a:hover,button:hover,.line a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 small,.line,.notes div{font:14px/1.6 "Consolas","Hou Text","Hou Extra","Microsoft YaHei UI",monospace;color:var(--muted)}
 .logo small,.heading small{font-size:15px;font-weight:400}
 button,.btn{cursor:pointer;background:var(--card);color:var(--ink);line-height:1.4;font-family:inherit;font-size:15px;font-weight:600;border:1px solid var(--edge);border-radius:12px;padding:9px 15px}
 .btn{min-height:48px;padding:8px 22px;justify-content:center}
 .btn:hover,button:hover{box-shadow:0 2px 7px #32210016}
+.btn:not(.dark):hover{background:var(--rose);border-color:var(--red)}
+.btn.dark:hover,.accent .btn:hover{background:#982f19;color:white;border-color:#982f19}
 .dark,.choices button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .choices{gap:10px}
 .bio button{border-color:transparent;background:none;font-weight:400;color:inherit}
@@ -78,7 +81,7 @@ span.green{background:#ecf2ef}
 .notes div{white-space:normal;font-family:inherit;font-weight:400}
 .notes h3{margin-top:10px}
 .notes a+a{border-top:1px solid var(--edge)}
-.notes a:is(:hover,:focus-visible,:active){text-decoration:none;background:#fdf6f1}
+.notes a:is(:hover,:focus-visible,:active){background:#fdf6f1}
 .notes a:is(:hover,:focus-visible,:active) h3{color:var(--red)}
 .notes a:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
 @media(prefers-reduced-motion:no-preference){
