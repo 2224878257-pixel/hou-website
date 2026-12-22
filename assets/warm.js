@@ -14,10 +14,6 @@ for (const group of document.querySelectorAll('[data-switch]')) {
     button.addEventListener('click', () => {
       buttons.forEach(item => item.setAttribute('aria-pressed', item === button))
       switch (group.dataset.switch) {
-        case 'theme':
-          document.body.dataset.theme = index
-          document.getElementById('current').textContent = button.textContent
-          break
         case 'filter':
           group.closest('section').querySelectorAll('[data-type]').forEach(item => {
             item.hidden = index !== 0 && item.dataset.type !== button.textContent
