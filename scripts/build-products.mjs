@@ -51,14 +51,14 @@ const homeTitle='侯同学呀｜AI 实用工具、原创电子书与商业研究
 const summary='侯同学呀的个人网站，记录 AI 工具开发、商业增长与互联网生意研究。可免费下载《造一门生意：从想法到第一笔收入》和需求验证记录表。';
 const homeContent=`<div class="marc-layout"><div class="marc-profile"><img class="marc-avatar" src="assets/avatar-small.webp" alt="侯同学呀"><h1>侯同学呀</h1><p>8年互联网广告营销经验，目前在研究 AI、商业增长和互联网生意。</p></div><div class="marc-stream"><section class="marc-block"><h2>产品与工具</h2>${site.catalog.map(p=>`<article><h3><a href="/products/${esc(p.slug)}/">${esc(p.name)}</a></h3><p>${esc(p.summary)}</p></article>`).join('')}<a href="/products/">全部产品</a></section><section><h2>文章与研究</h2><a href="${esc(site.featuredArticle.href)}">${esc(site.featuredArticle.title)}</a><p><a href="/research.html">商业研究档案</a> · <a href="/lab/">AI 实验室</a></p></section></div></div>`;
 const structured=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',url:origin+'/',name:'侯同学呀',inLanguage:'zh-CN',description:summary,author:{'@type':'Person',name:'侯同学呀'}});
-let homepage=read('index.html').replace(/<title>.*?<\/title>/,`<title>${homeTitle}</title>`)
+let homepage=read('legacy.html').replace(/<title>.*?<\/title>/,`<title>${homeTitle}</title>`)
   .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g,'$1'+summary)
   .replace(/(<meta property="og:title" content=")[^"]*/,'$1'+homeTitle)
   .replace(/<script type="application\/ld\+json" id="site-schema">.*?<\/script>/,'')
   .replace('</head>',`<script type="application/ld+json" id="site-schema">${structured}</script></head>`)
   .replace('<body>','<body class="marc-home">')
   .replace(/(<div id="content" tabindex="-1">)[\s\S]*?<\/div><footer>/,`$1${homeContent}</div><footer>`);
-save('index.html',homepage);
+save('legacy.html',homepage);
 
 // Inline the homepage styles so that the static introduction can paint immediately.
 const homeStyles = ['hou','polish','marc-home','marc-inner']
@@ -69,4 +69,4 @@ save('assets/home.bundle.js',homeScripts);
 const { createHash } = await import('node:crypto');
 const version = createHash('sha256').update(homeScripts).digest('hex').slice(0,12);
 const assets = '<!-- home-assets --><style>'+homeStyles+'</style><script defer src="assets/home.bundle.js?v='+version+'"></script><!-- /home-assets -->';
-save('index.html',homepage.replace(/<!-- home-assets -->[\s\S]*?<!-- \/home-assets -->/,()=>assets));
+save('legacy.html',homepage.replace(/<!-- home-assets -->[\s\S]*?<!-- \/home-assets -->/,()=>assets));
