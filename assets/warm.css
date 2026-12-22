@@ -73,11 +73,18 @@ article p{font-size:17px;margin:14px 0 20px}
 .book h3{font-size:25px;margin-top:14px}
 span.green,#audience article:first-child h3{color:#095942}
 span.green{background:#ecf2ef}
-.notes{padding:0}
+.notes{padding:0;overflow:hidden}
 .notes a{padding:28px 30px;white-space:nowrap}
 .notes div{white-space:normal;font-family:inherit;font-weight:400}
 .notes h3{margin-top:10px}
 .notes a+a{border-top:1px solid var(--edge)}
+.notes a:is(:hover,:focus-visible,:active){text-decoration:none;background:#fdf6f1}
+.notes a:is(:hover,:focus-visible,:active) h3{color:var(--red)}
+.notes a:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+  .notes a{transition:background-color .16s ease}
+  .notes h3{transition:color .16s ease}
+}
 #audience article:last-child{background:var(--soft)}
 #audience h3{margin:4px 0 20px}
 ul{padding-left:18px;font-size:17px;margin:0}
