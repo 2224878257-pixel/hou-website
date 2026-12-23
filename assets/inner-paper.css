@@ -1,0 +1,29 @@
+/* Shared reading and interaction styles for product, project and archive pages. */
+:root{
+  --bg:#f7f5ef;--paper:#f7f5ef;--panel:#fff;--ink:#151514;--line:#e4dbcd;
+  --accent:#bc391d;--tint:#faede9;--muted:#696258;
+  --body:"PingFang SC","Microsoft YaHei UI",sans-serif;
+  --display:"Source Han Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif;
+}
+html body,body.marc-inner main,body.marc-static main{background:var(--paper);color:var(--ink);font-family:var(--body)}
+body>header,body.marc-inner main>header,body.marc-static .nav{background:var(--paper);border-color:var(--line)}
+body :is(h1,h2,h3){font-family:var(--display)!important;line-height:1.45;letter-spacing:0}
+body :is(a,button,summary),body :is(a,button,summary):is(:hover,:active,:focus-visible){text-decoration:none!important}
+body :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body :is(nav,.inner-nav,.desktop-nav,footer,.footer,h2) a:hover,body main>a:hover,summary:hover{color:var(--accent)}
+body :is(.case-paper,.archive-card,.grid article,.tile,.note-card){background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 11px #3022100a}
+body .grid article:hover,body .archive-card:hover{border-color:#cfae9a}
+body .filters button,body .actions a.action{border-radius:11px;border:1px solid var(--line);min-height:42px}
+body .filters button:hover,body .actions a.action:hover{color:var(--accent);background:var(--tint);border-color:var(--accent)}
+body .filters button[aria-pressed=true],body .actions a.action:last-child:hover{background:var(--accent);color:white;border-color:var(--accent)}
+body>.grid .icon,body>main>.grid article>span.icon{background:var(--accent)}
+body>main>.hero img{background:#efece5}
+body>main>section,body>footer{border-color:var(--line)}
+body>main>section p,body .case-paper p{line-height:1.9;max-width:740px}
+body>header nav a:last-child{color:var(--accent);font-weight:600}
+@media(max-width:650px){
+ body>header nav{gap:8px 15px;font-size:14px}
+ body>header nav a{padding-block:5px}
+ body>main>.grid article{padding:20px}
+ body>main>.filters button{font-size:14px;padding:7px 10px}
+}
